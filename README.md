@@ -179,14 +179,3 @@ The queue and SSE replay history live in memory. Photos survive a restart becaus
 CORS is still open to make local development painless, and the batch-completion endpoint trusts its caller. Both should be locked down before this faces the public internet, along with rate limiting, HTTPS and a retention policy. Those are listed as open items in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 There's no public deployment or GitHub remote yet. When there is, add the link here.
-
-## Publishing
-
-This is a local Git repository with separate commits for the scaffold, backend, documentation, frontend and integration work. To put it on GitHub, create an empty public repository and push:
-
-```bash
-git remote add origin https://github.com/<your-account>/visitor-photo-slideshow.git
-git push -u origin main
-```
-
-Leave `.env`, uploaded photos and the SQLite data directory out of the commit.
