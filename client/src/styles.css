@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --bg: 244 242 236;
+  --fg: 24 28 42;
+  --muted: 91 97 115;
+  --card: 255 255 255;
+  --card-alpha: 0.62;
+  --border: 255 255 255;
+  --border-alpha: 0.8;
+  --line: 34 40 62;
+  --line-alpha: 0.12;
+  --accent: 205 112 8;
+  --accent-soft: 251 191 107;
+  --mint: 13 148 136;
+  --clay-shadow: 34 40 70;
+  --clay-highlight: 0.85;
+  --blob-one: 251 191 107;
+  --blob-two: 45 212 191;
+  --blob-three: 129 140 248;
+}
+
+[data-theme='dark'] {
+  --bg: 8 12 24;
+  --fg: 248 250 252;
+  --muted: 148 158 180;
+  --card: 23 31 52;
+  --card-alpha: 0.55;
+  --border: 255 255 255;
+  --border-alpha: 0.1;
+  --line: 255 255 255;
+  --line-alpha: 0.09;
+  --accent: 251 191 107;
+  --accent-soft: 251 191 107;
+  --mint: 94 234 212;
+  --clay-shadow: 0 0 0;
+  --clay-highlight: 0.1;
+  --blob-one: 99 102 241;
+  --blob-two: 245 158 11;
+  --blob-three: 20 184 166;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: rgb(var(--bg) / <alpha-value>);
+  --color-ink: rgb(var(--fg) / <alpha-value>);
+  --color-muted-ink: rgb(var(--muted) / <alpha-value>);
+  --color-surface: rgb(var(--card) / <alpha-value>);
+  --color-hairline: rgb(var(--line) / <alpha-value>);
+  --color-brand: rgb(var(--accent) / <alpha-value>);
+  --color-brand-soft: rgb(var(--accent-soft) / <alpha-value>);
+  --color-sea: rgb(var(--mint) / <alpha-value>);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-soft));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-soft) / 0.35);
+  }
+}
+
+/* Frosted panels: translucent fill, blur, and a fine light edge. */
+@utility glass {
+  background: rgb(var(--card) / var(--card-alpha));
+  border: 1px solid rgb(var(--border) / var(--border-alpha));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    0 20px 45px -28px rgb(var(--clay-shadow) / 0.55),
+    inset 0 1px 0 rgb(var(--border) / var(--border-alpha));
+}
+
+/* Soft raised panels: rounded, with a top highlight and a deep lower shadow. */
+@utility clay {
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgb(var(--card) / 0.94), rgb(var(--card) / 0.72));
+  border: 1px solid rgb(var(--border) / var(--border-alpha));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / var(--clay-highlight)),
+    inset 0 -2px 1px rgb(var(--clay-shadow) / 0.12),
+    0 22px 45px -20px rgb(var(--clay-shadow) / 0.45);
+}
+
+@utility clay-button {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 10px 20px -10px rgb(var(--clay-shadow) / 0.6);
+}
+
+@utility clay-inset {
+  background: rgb(var(--card) / 0.45);
+  border: 1px solid rgb(var(--border) / var(--border-alpha));
+  box-shadow:
+    inset 0 2px 6px rgb(var(--clay-shadow) / 0.14),
+    inset 0 -1px 0 rgb(255 255 255 / var(--clay-highlight));
+}
+
+.theme-shift,
+.theme-shift * {
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
+.aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+.aurora-slow {
+  animation: aurora-drift 26s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .aurora-slow {
+    animation: none;
+  }
+}
